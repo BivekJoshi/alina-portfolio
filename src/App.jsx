@@ -1,3 +1,5 @@
+import { MotionConfig } from 'motion/react'
+import ScrollProgress from './components/ScrollProgress'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -7,14 +9,13 @@ import Education from './components/Education'
 import Achievements from './components/Achievements'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import { useScrollReveal } from './hooks/useScrollReveal'
 import './App.css'
 
 function App() {
-  useScrollReveal()
-
   return (
-    <>
+    // reducedMotion="user" auto-disables transforms for users who ask for it
+    <MotionConfig reducedMotion="user">
+      <ScrollProgress />
       <Navbar />
       <main>
         <Hero />
@@ -26,7 +27,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </MotionConfig>
   )
 }
 

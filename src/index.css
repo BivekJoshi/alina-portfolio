@@ -1,33 +1,56 @@
+@import 'tailwindcss';
+
+/* Expose the brand palette + fonts to Tailwind utilities (bg-emerald-900,
+   text-gold-500, font-serif, …) for use in newer interactive components. */
+@theme {
+  --color-emerald-900: #0c3b2e;
+  --color-emerald-800: #114b3a;
+  --color-emerald-700: #1a6b50;
+  --color-gold-500: #c9a84c;
+  --color-gold-400: #d4b65f;
+  --color-gold-300: #e2cd8b;
+  --color-ivory: #f4f1ea;
+  --color-ink: #1a1a2e;
+
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
 /* =============================================================
    Design tokens + global reset
-   Palette: deep navy + brass/gold accent on warm ivory
+   Palette: deep emerald (authority/balance) + prestige gold on ivory.
+   NB: the --navy-* token names are kept for stability; their values
+   are now emerald greens so the whole stylesheet re-themes at once.
    ============================================================= */
 :root {
-  /* Brand — deep navy (authority/trust) + prestige gold + warm parchment */
-  --navy-900: #0d1b2a;
-  --navy-800: #122438;
-  --navy-700: #1b3450;
+  /* Brand — deep emerald + prestige gold */
+  --navy-900: #0c3b2e;
+  --navy-800: #114b3a;
+  --navy-700: #1a6b50;
   --gold-rgb: 201, 168, 76;
   --gold-500: #c9a84c;
   --gold-400: #d4b65f;
   --gold-300: #e2cd8b;
 
   /* Surfaces */
-  --parchment: #f5f0e8;
-  --bg: #f5f0e8;
-  --bg-alt: #efe6d6;
+  --parchment: #f4f1ea;
+  --bg: #f4f1ea;
+  --bg-alt: #ebe6da;
   --surface: #ffffff;
   --ink: #1a1a2e;
-  --ink-soft: #3d3d3d;
-  --ink-mute: #6f6f7a;
-  --line: #e4dccb;
-  --line-strong: #d6ccb6;
-  --gold-border: rgba(201, 168, 76, 0.2);
+  --ink-soft: #3a3a3a;
+  --ink-mute: #6c6c72;
+  --line: #e6e0d2;
+  --line-strong: #d8d0bd;
+  --gold-border: rgba(201, 168, 76, 0.22);
 
-  --shadow-sm: 0 1px 2px rgba(13, 27, 42, 0.06), 0 2px 10px rgba(13, 27, 42, 0.05);
-  --shadow-md: 0 14px 34px -14px rgba(13, 27, 42, 0.28);
-  --shadow-lg: 0 32px 64px -22px rgba(13, 27, 42, 0.4);
-  --shadow-gold: 0 10px 30px -12px rgba(201, 168, 76, 0.45);
+  --shadow-sm: 0 1px 2px rgba(12, 40, 32, 0.06), 0 2px 10px rgba(12, 40, 32, 0.05);
+  --shadow-md: 0 14px 34px -14px rgba(12, 40, 32, 0.3);
+  --shadow-lg: 0 32px 64px -22px rgba(12, 40, 32, 0.42);
+  --shadow-gold: 0 10px 30px -12px rgba(201, 168, 76, 0.5);
+
+  /* Subtle legal-paper texture (faint gold flecks) */
+  --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='%23c9a84c' fill-opacity='0.05'%3E%3Ccircle cx='4' cy='4' r='1'/%3E%3Ccircle cx='34' cy='34' r='1'/%3E%3C/g%3E%3C/svg%3E");
 
   --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -54,6 +77,8 @@
 
 body {
   margin: 0;
+  background-color: var(--bg);
+  background-image: var(--paper-texture);
 }
 
 #root {

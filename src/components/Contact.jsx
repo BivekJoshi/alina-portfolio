@@ -1,4 +1,7 @@
+import { motion } from 'motion/react'
 import { profile } from '../data/profile'
+import { Reveal, StaggerGroup, StaggerItem } from '../animations/motion'
+import { fadeUp, fadeLeft, fadeRight } from '../animations/variants'
 
 export default function Contact() {
   const items = [
@@ -37,8 +40,8 @@ export default function Contact() {
   return (
     <section id="contact" className="section contact">
       <div className="container">
-        <div className="contact__card reveal">
-          <div className="contact__intro">
+        <Reveal className="contact__card" variants={fadeUp}>
+          <motion.div className="contact__intro" variants={fadeLeft} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }}>
             <span className="section__kicker section__kicker--light">Get in Touch</span>
             <h2 className="contact__title">Let&rsquo;s discuss your case</h2>
             <p className="contact__sub">
@@ -47,19 +50,37 @@ export default function Contact() {
             </p>
 
             <div className="contact__actions">
-              <a className="btn btn--gold" href={`mailto:${profile.email}`}>
+              <motion.a
+                className="btn btn--gold"
+                href={`mailto:${profile.email}`}
+                whileHover={{ y: -3, scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 18 }}
+              >
                 Email Me
-              </a>
-              <a className="btn btn--outline-gold" href={`tel:${profile.phoneRaw}`}>
+              </motion.a>
+              <motion.a
+                className="btn btn--outline-gold"
+                href={`tel:${profile.phoneRaw}`}
+                whileHover={{ y: -3, scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 18 }}
+              >
                 Call Now
-              </a>
+              </motion.a>
             </div>
-          </div>
+          </motion.div>
 
-          <ul className="contact__list">
+          <StaggerGroup as="ul" className="contact__list" childDelay={0.12} delayChildren={0.2}>
             {items.map((it) => (
-              <li key={it.label}>
-                <a href={it.href} target={it.label === 'Office' ? '_blank' : undefined} rel="noreferrer">
+              <StaggerItem as="li" key={it.label} variants={fadeRight}>
+                <motion.a
+                  href={it.href}
+                  target={it.label === 'Office' ? '_blank' : undefined}
+                  rel="noreferrer"
+                  whileHover={{ y: -2 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                >
                   <span className="contact__icon">
                     <svg
                       viewBox="0 0 24 24"
@@ -76,11 +97,11 @@ export default function Contact() {
                     <small>{it.label}</small>
                     <strong>{it.value}</strong>
                   </span>
-                </a>
-              </li>
+                </motion.a>
+              </StaggerItem>
             ))}
-          </ul>
-        </div>
+          </StaggerGroup>
+        </Reveal>
       </div>
     </section>
   )

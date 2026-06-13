@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { motion } from 'motion/react'
 import { profile, navLinks } from '../data/profile'
 import { Icon } from './Icons'
 
@@ -16,7 +17,12 @@ export default function Navbar() {
   const close = () => setOpen(false)
 
   return (
-    <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
+    <motion.header
+      className={`nav ${scrolled ? 'nav--scrolled' : ''}`}
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+    >
       <div className="nav__inner">
         <a href="#top" className="nav__brand" onClick={close}>
           <span className="nav__brand-mark" aria-hidden="true">
@@ -50,6 +56,6 @@ export default function Navbar() {
           <span></span>
         </button>
       </div>
-    </header>
+    </motion.header>
   )
 }

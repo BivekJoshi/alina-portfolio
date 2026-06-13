@@ -1,11 +1,12 @@
 import { profile, navLinks } from '../data/profile'
+import { Reveal } from '../animations/motion'
 
 export default function Footer() {
   const year = 2026
 
   return (
     <footer className="footer">
-      <div className="container footer__inner">
+      <Reveal as="div" className="container footer__inner" amount={0.3}>
         <div className="footer__brand">
           <strong>{profile.name}</strong>
           <span>{profile.title} · Kathmandu, Nepal</span>
@@ -22,7 +23,7 @@ export default function Footer() {
         <p className="footer__copy">
           &copy; {year} {profile.name}. All rights reserved.
         </p>
-      </div>
+      </Reveal>
     </footer>
   )
 }

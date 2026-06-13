@@ -1,18 +1,27 @@
 import { education, languages, interests } from '../data/profile'
+import { Reveal, StaggerGroup, StaggerItem } from '../animations/motion'
+import { fadeLeft, fadeRight, fadeUp } from '../animations/variants'
 
 export default function Education() {
   return (
     <section id="education" className="section section--alt education">
       <div className="container education__grid">
         <div className="education__main">
-          <div className="section__head section__head--left reveal">
+          <Reveal className="section__head section__head--left">
             <span className="section__kicker">Background</span>
             <h2 className="section__title">Education</h2>
-          </div>
+          </Reveal>
 
-          <ul className="edu-list">
+          <StaggerGroup as="ul" className="edu-list" childDelay={0.12} amount={0.1}>
             {education.map((e) => (
-              <li className="edu-list__item reveal" key={e.degree}>
+              <StaggerItem
+                as="li"
+                className="edu-list__item"
+                key={e.degree}
+                variants={fadeLeft}
+                whileHover={{ x: 6 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+              >
                 <span className="edu-list__year">{e.year}</span>
                 <div className="edu-list__body">
                   <h3>{e.degree}</h3>
@@ -29,13 +38,13 @@ export default function Education() {
                     strokeLinejoin="round"
                   />
                 </svg>
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
+          </StaggerGroup>
         </div>
 
         <aside className="education__side">
-          <div className="panel reveal">
+          <Reveal className="panel" variants={fadeRight}>
             <h3 className="panel__title">Languages</h3>
             <ul className="lang-list">
               {languages.map((l) => (
@@ -45,18 +54,25 @@ export default function Education() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
-          <div className="panel reveal">
+          <Reveal className="panel" variants={fadeRight}>
             <h3 className="panel__title">Interests</h3>
-            <ul className="chiplist">
+            <StaggerGroup as="ul" className="chiplist" childDelay={0.07}>
               {interests.map((i) => (
-                <li key={i} className="pill">
+                <StaggerItem
+                  as="li"
+                  key={i}
+                  className="pill"
+                  variants={fadeUp}
+                  whileHover={{ y: -3, scale: 1.05 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+                >
                   {i}
-                </li>
+                </StaggerItem>
               ))}
-            </ul>
-          </div>
+            </StaggerGroup>
+          </Reveal>
         </aside>
       </div>
     </section>
