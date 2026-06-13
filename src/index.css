@@ -1,0 +1,118 @@
+/* =============================================================
+   Design tokens + global reset
+   Palette: deep navy + brass/gold accent on warm ivory
+   ============================================================= */
+:root {
+  /* Brand — deep navy (authority/trust) + prestige gold + warm parchment */
+  --navy-900: #0d1b2a;
+  --navy-800: #122438;
+  --navy-700: #1b3450;
+  --gold-rgb: 201, 168, 76;
+  --gold-500: #c9a84c;
+  --gold-400: #d4b65f;
+  --gold-300: #e2cd8b;
+
+  /* Surfaces */
+  --parchment: #f5f0e8;
+  --bg: #f5f0e8;
+  --bg-alt: #efe6d6;
+  --surface: #ffffff;
+  --ink: #1a1a2e;
+  --ink-soft: #3d3d3d;
+  --ink-mute: #6f6f7a;
+  --line: #e4dccb;
+  --line-strong: #d6ccb6;
+  --gold-border: rgba(201, 168, 76, 0.2);
+
+  --shadow-sm: 0 1px 2px rgba(13, 27, 42, 0.06), 0 2px 10px rgba(13, 27, 42, 0.05);
+  --shadow-md: 0 14px 34px -14px rgba(13, 27, 42, 0.28);
+  --shadow-lg: 0 32px 64px -22px rgba(13, 27, 42, 0.4);
+  --shadow-gold: 0 10px 30px -12px rgba(201, 168, 76, 0.45);
+
+  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  --radius: 14px;
+  --radius-lg: 22px;
+  --maxw: 1180px;
+
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  background: var(--bg);
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  text-align: left;
+  border: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
